@@ -15,6 +15,17 @@ const HomeButtonGlyph = findVar((v) => {
   return ['.HomeMenu', 'button:', 'className:', '.className'].every((str) => src.includes(str));
 });
 
-const AdaptiveNavGlyph = HomeButtonGlyph({})?.type as React.ComponentType<AdaptiveNavGlyphProps>;
+const getGlyph = (): React.ComponentType<AdaptiveNavGlyphProps> => {
+  // The home button renderer is an internal Steam component and may use hooks.
+  if (typeof HomeButtonGlyph === 'function') {
+    try {
+      const glyph = HomeButtonGlyph({})?.type;
+      if (glyph) return glyph;
+    } catch (error) {
+      console.warn('[SteamGridDB] Controller glyph unavailable', error);
+    }
+  }
+  return () => null;
+};
 
-export default AdaptiveNavGlyph;
+export default getGlyph();

@@ -44,8 +44,9 @@ const patchDeepComponent = (element: any, cacheKey: string, patcher: (args: any[
 };
 
 export const addSquareLibraryPatch = (mounting = false) => {
-  if (patch) return;
+  if (patch || !gamepadLibraryClasses?.GamepadLibrary || !libraryAssetImageClasses?.Container || !libraryAssetImageClasses?.PortraitImage) return;
   patch = routerHook.addPatch('/library', (props) => {
+    if (typeof props.children?.type !== 'function') return props;
     addStyle('sgdb-square-capsules-library', `
       .${gamepadLibraryClasses.GamepadLibrary} .${libraryAssetImageClasses.Container}.${libraryAssetImageClasses.PortraitImage} {
         padding-top: 100% !important;
@@ -55,10 +56,12 @@ export const addSquareLibraryPatch = (mounting = false) => {
 
     afterPatch(props.children, 'type', (_: Record<string, unknown>[], ret?: any) => {
 
+      if (typeof ret?.type !== 'function') return ret;
       let tabsWrapperCache: any = null;
 
       afterPatch(ret, 'type', (_: Record<string, unknown>[], ret2?: any) => {
 
+        if (typeof ret2?.type?.type !== 'function') return ret2;
         if (tabsWrapperCache) {
           ret2.type = tabsWrapperCache;
           return ret2;
@@ -69,10 +72,10 @@ export const addSquareLibraryPatch = (mounting = false) => {
         afterPatch(ret2.type, 'type', (_: Record<string, unknown>[], ret3?: any) => {
           tabsWrapperCache = ret2.type;
 
-          const { tabs, activeTab } = findInReactTree(ret3, (x) => x?.tabs && x?.activeTab);
+          const { tabs, activeTab } = findInReactTree(ret3, (x) => Array.isArray(x?.tabs) && x.activeTab != null) ?? {};
           const tab = tabs?.find((x: any) => x.id == activeTab);
 
-          if (!tab || tab.content.props?.collectionid === null) {
+          if (!tab?.content?.props || tab.content.props?.collectionid === null) {
             return ret3;
           }
 
@@ -81,7 +84,7 @@ export const addSquareLibraryPatch = (mounting = false) => {
             const uniqueTabKey = activeTab || 'unknown-tab';
 
             patchDeepComponent(collection, uniqueTabKey, (_: Record<string, unknown>[], ret4) => {
-              if (!ret4) return ret4;
+              if (!ret4?.props) return ret4;
 
               const p1 = findInReactTree(ret4, (x) => x?.type && x.props?.appOverviews);
               const coverSizeComponent = findInReactTree(ret4.props.children, (x) => x?.type && x.type.toString().includes('coverSize'));
@@ -96,7 +99,7 @@ export const addSquareLibraryPatch = (mounting = false) => {
               } else if (coverSizeComponent) {
                 return ret4;
               } else {
-                if (ret4.props.children[0]?.props?.collectionid) {
+                if (ret4.props.children?.[0]?.props?.collectionid) {
                   // User Collections
                   const collectionContainer = ret4.props.children[0];
 

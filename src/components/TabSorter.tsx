@@ -1,7 +1,6 @@
 import {
   DialogButton,
   ReorderableList,
-  Marquee,
   ReorderableEntry,
   Focusable,
 } from '@decky/ui';
@@ -19,6 +18,8 @@ import log from '../utils/log';
 import { tabStrs, DEFAULT_TABS } from '../constants';
 import useSettings from '../hooks/useSettings';
 import t from '../utils/i18n';
+
+import Marquee from './Marquee';
 
 type TabEntryData = {
   type: SGDBAssetType,

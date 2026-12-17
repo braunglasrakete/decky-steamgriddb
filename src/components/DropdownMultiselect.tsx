@@ -5,12 +5,13 @@ import {
   MenuItem,
   DialogCheckbox,
   DialogCheckboxProps,
-  Marquee,
 } from '@decky/ui';
 import { FC, useState, useEffect, useCallback, ReactNode } from 'react';
 
 import Chevron from '../components/Chevron';
 import t from '../utils/i18n';
+
+import Marquee from './Marquee';
 
 const DropdownMultiselectItem: FC<{
   value: any,

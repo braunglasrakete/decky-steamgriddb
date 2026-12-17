@@ -9,12 +9,12 @@ import {
   DialogButton,
   showModal,
   DialogFooter,
-  Marquee,
   Focusable,
 } from '@decky/ui';
 import { FC, useCallback, useMemo, useState } from 'react';
 import { HiXMark } from 'react-icons/hi2';
 
+import Marquee from '../components/Marquee';
 import t from '../utils/i18n';
 import DropdownMultiselect from '../components/DropdownMultiselect';
 import { MIMES, STYLES, DIMENSIONS, SGDB_ASSET_TYPE_READABLE } from '../constants';

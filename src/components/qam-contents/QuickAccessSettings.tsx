@@ -61,6 +61,9 @@ const setPatches = (squares: boolean, uniformFeatured: boolean): void => {
   }
 };
 
+// The app details route remains available even if Steam changes its menu class.
+const currentLibraryApp = () => window.location.pathname.match(/^\/(?:routes\/)?library\/app\/([1-9]\d*)\/?$/)?.[1];
+
 const QuickAccessSettings: VFC = () => {
   const { get, set } = useSettings();
   const [useCount, setUseCount] = useState<number | null>(null);
@@ -122,6 +125,21 @@ const QuickAccessSettings: VFC = () => {
 
   return (
     <>
+      {currentLibraryApp() && (
+        <PanelSection>
+          <PanelSectionRow>
+            <DialogButton onClick={() => {
+              const appid = currentLibraryApp();
+              if (!appid) return;
+              Navigation.CloseSideMenus();
+              Navigation.Navigate(`/steamgriddb/${appid}`);
+            }}
+            >
+              {t('ACTION_CHANGE_ARTWORK', 'Change Artwork...')}
+            </DialogButton>
+          </PanelSectionRow>
+        </PanelSection>
+      )}
       {process.env.ROLLUP_ENV === 'development' && (
         <PanelSection title="Debug">
           <PanelSectionRow>

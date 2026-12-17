@@ -1,9 +1,9 @@
 import { FC } from 'react';
 import reactStringReplace from 'react-string-replace';
-import { Marquee } from '@decky/ui';
 
 import t from '../utils/i18n';
 
+import Marquee from './Marquee';
 import AppGridFilterBar from './AppGridFilterBar';
 import AdaptiveNavGlyph from './AdaptiveNavGlyph';
 

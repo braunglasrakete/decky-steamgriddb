@@ -22,4 +22,8 @@ export interface LibraryImageProps {
 
 const LibraryImage = findVar((v) => typeof v === 'function' && v.toString().includes('Either rgSources or app must be specified')) as FC<LibraryImageProps>;
 
-export default LibraryImage;
+const MissingImage: FC<LibraryImageProps> = ({ className, style }) => (
+  <div className={className} style={style} />
+);
+
+export default LibraryImage ?? MissingImage;

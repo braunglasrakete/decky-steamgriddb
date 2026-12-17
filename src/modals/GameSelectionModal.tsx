@@ -9,7 +9,6 @@ import {
   Focusable,
   IconsModule,
   Spinner,
-  Marquee,
 } from '@decky/ui';
 import {
   FC,
@@ -23,6 +22,7 @@ import debounce from 'just-debounce';
 import { SiSteam, SiEpicgames, SiOrigin, SiUbisoft, SiBattledotnet } from 'react-icons/si';
 import { IconType } from 'react-icons';
 
+import Marquee from '../components/Marquee';
 import t from '../utils/i18n';
 import FlashpointIcon from '../components/Icons/FlashpointIcon';
 import EshopIcon from '../components/Icons/EshopIcon';

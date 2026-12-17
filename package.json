@@ -1,6 +1,6 @@
 {
   "name": "decky-steamgriddb",
-  "version": "1.8.1",
+  "version": "1.8.2-decky4.1",
   "description": "Decky plugin to manage Steam artwork from within gaming mode.",
   "type": "module",
   "scripts": {
@@ -13,7 +13,7 @@
     "dump-strings": "node ./dump-strings.js",
     "lint": "eslint --ext .ts,.tsx,.js src",
     "prepare": "husky install",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "npm run build && node --test tests/*.test.mjs"
   },
   "repository": "github:SteamGridDB/decky-steamgriddb",
   "keywords": [

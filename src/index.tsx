@@ -6,7 +6,7 @@ import MenuIcon from './components/Icons/MenuIcon';
 import { SGDBProvider } from './hooks/useSGDB';
 import { SettingsProvider } from './hooks/useSettings';
 import SGDBPage from './components/plugin-pages/SGDBPage';
-import contextMenuPatch, { LibraryContextMenu } from './patches/contextMenuPatch';
+import contextMenuPatch from './patches/contextMenuPatch';
 import { removeSquareLibraryPatch, addSquareLibraryPatch } from './patches/squareLibraryPatch';
 import { removeHomePatch, addHomePatch } from './patches/homePatch';
 import { addCapsuleGlowPatch } from './patches/capsuleGlowPatch';
@@ -27,12 +27,14 @@ export default definePlugin(() => {
     exact: true,
   });
 
-  const menuPatches = contextMenuPatch(LibraryContextMenu);
+  const menuPatches = contextMenuPatch();
+  let mounted = true;
 
   Promise.all([
     getSetting('squares', false),
     getSetting('uniform_featured', false),
   ]).then(([squares, uniformFeatured]: [boolean, boolean]) => {
+    if (!mounted) return;
     if (squares || uniformFeatured) {
       if (squares) {
         addSquareLibraryPatch(true);
@@ -42,14 +44,16 @@ export default definePlugin(() => {
   });
 
   getSetting('capsule_glow_amount', 100).then((amount) => {
+    if (!mounted) return;
     addCapsuleGlowPatch(parseInt(amount, 10));
   });
 
   return {
-    title: <div className={quickAccessMenuClasses.Title}>SteamGridDB</div>,
+    title: <div className={quickAccessMenuClasses?.Title}>SteamGridDB</div>,
     content: <SettingsProvider><QuickAccessSettings /></SettingsProvider>,
     icon: <MenuIcon />,
     onDismount() {
+      mounted = false;
       routerHook.removeRoute('/steamgriddb/:appid/:assetType?');
       menuPatches?.unpatch();
 
